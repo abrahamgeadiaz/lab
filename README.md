@@ -4,7 +4,7 @@ Sitio estático con herramientas y experimentos varios, separado de mi página p
 
 ## Secciones
 
-- `cuestionarios/`: cuestionarios de autodetección en forma de conversación (botones, texto libre o voz), con su puntaje y un estimado combinado (español / inglés). Todo se calcula en el navegador: las respuestas no se guardan ni se envían. Es una autodetección, no un diagnóstico.
+- `cuestionarios/`: cuestionarios de autodetección, una tarjeta por pregunta (botones, texto libre o voz), con su puntaje en grande al final (español / inglés). El estimado combinado aparece cuando hay más de un cuestionario. Todo se calcula en el navegador: las respuestas no se guardan ni se envían. Es una autodetección, no un diagnóstico.
 
 Para agregar una sección: crea una carpeta y agrega su tarjeta en `index.html`.
 

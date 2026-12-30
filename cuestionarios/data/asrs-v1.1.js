@@ -23,6 +23,7 @@ window.QUESTIONNAIRES.push({
     es: 'Escala de Autodetección del TDAH del Adulto (ASRS-v1.1), Parte A',
     en: 'Adult ADHD Self-Report Scale (ASRS-v1.1) Screener, Part A'
   },
+  shortTitle: { es: 'ASRS Parte A', en: 'ASRS Part A' },
   summary: {
     es: 'Seis preguntas de la Organización Mundial de la Salud para detectar síntomas de TDAH en adultos (mayores de 18 años).',
     en: 'Six questions from the World Health Organization that screen for ADHD symptoms in adults (18 and older).'
