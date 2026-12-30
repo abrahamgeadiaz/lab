@@ -388,9 +388,10 @@ a {
 /* Card stage: cards slide between each other */
 .qz-stage {
   display: grid;
-  overflow: hidden;
-  padding: 4px;
-  margin: -4px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-x: clip;
+  padding: 8px;
+  margin: -8px;
 }
 
 .qz-card {
@@ -465,8 +466,12 @@ a {
   background: var(--qz-shaded);
 }
 
-.qz-option:hover {
-  border-color: var(--accent);
+/* Hover only on devices with a real pointer, so a tap on a phone doesn't
+   leave the next card's option looking selected. */
+@media (hover: hover) {
+  .qz-option:hover {
+    border-color: var(--accent);
+  }
 }
 
 .qz-option:active {
@@ -639,8 +644,23 @@ a {
   min-height: 44px;
   display: flex;
   align-items: center;
+  gap: 8px;
   cursor: pointer;
   font-weight: 600;
+  list-style: none;
+}
+
+.qz-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.qz-details summary::before {
+  content: "▸";
+  transition: transform 0.2s;
+}
+
+.qz-details[open] summary::before {
+  transform: rotate(90deg);
 }
 
 .qz-details p + p {

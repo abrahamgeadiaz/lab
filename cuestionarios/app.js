@@ -25,7 +25,7 @@
       back: 'Anterior',
       notUnderstood: 'No te entendí. Prueba con "a veces", "seguido" o toca una opción.',
       resultTitle: 'Tu resultado',
-      resultNote: 'No es un diagnóstico. Si salió alto, vale la pena hablar con un psiquiatra.',
+      resultNote: 'Esto no es un diagnóstico.',
       again: 'Volver a empezar',
       combinedTitle: 'Estimado combinado',
       combinedNote: 'Promedio ponderado, de 0 a 100. No está validado.',
@@ -55,7 +55,7 @@
       back: 'Back',
       notUnderstood: 'I didn\'t get that. Try "sometimes", "often", or tap an option.',
       resultTitle: 'Your result',
-      resultNote: 'This is not a diagnosis. If it came out high, it is worth talking to a psychiatrist.',
+      resultNote: 'This is not a diagnosis.',
       again: 'Start over',
       combinedTitle: 'Combined estimate',
       combinedNote: 'Weighted average, 0 to 100. Not validated.',
@@ -155,9 +155,9 @@
     var s = steps[n];
     var item = s.test.items[s.index];
     var card = make('article', { class: 'qz-card' });
-    card.appendChild(make('h1', { class: 'qz-question', id: 'qz-q' }, item[lang]));
+    card.appendChild(make('h1', { class: 'qz-question', id: 'qz-q-' + n }, item[lang]));
 
-    var opts = make('div', { class: 'qz-options', role: 'group', 'aria-labelledby': 'qz-q' });
+    var opts = make('div', { class: 'qz-options', role: 'group', 'aria-labelledby': 'qz-q-' + n });
     s.test.options[lang].forEach(function (label, v) {
       var shaded = v >= item.countsFrom;
       var b = make('button', { type: 'button', class: 'qz-option' + (shaded ? ' shaded' : ''), 'aria-pressed': String(answers[n] === v) });
@@ -170,14 +170,14 @@
     card.appendChild(make('p', { class: 'qz-hint' }, t('shadedHint')));
 
     var form = make('form', { class: 'qz-free', autocomplete: 'off' });
-    var label = make('label', { for: 'qz-text', class: 'qz-label' }, t('typeLabel'));
+    var label = make('label', { for: 'qz-text-' + n, class: 'qz-label' }, t('typeLabel'));
     var row = make('div', { class: 'qz-free-row' });
-    var input = make('input', { type: 'text', id: 'qz-text', placeholder: t('placeholder'), enterkeyhint: 'done' });
+    var input = make('input', { type: 'text', id: 'qz-text-' + n, placeholder: t('placeholder'), enterkeyhint: 'done' });
     row.appendChild(input);
     row.appendChild(make('button', { type: 'submit', class: 'qz-secondary' }, t('ok')));
     form.appendChild(label);
     form.appendChild(row);
-    form.appendChild(make('p', { class: 'qz-error', id: 'qz-error', role: 'alert' }));
+    form.appendChild(make('p', { class: 'qz-error', role: 'alert' }));
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       submitText(input.value);
@@ -292,14 +292,14 @@
     if (screen < 0 || screen >= steps.length || !String(text).trim()) return;
     var s = steps[screen];
     var v = parseAnswer(text, s.test.options[lang]);
-    var err = el('qz-error');
+    var current = el('qz-stage').lastElementChild;
+    var err = current && current.querySelector('.qz-error');
     if (v === null) {
       if (err) {
         err.textContent = t('notUnderstood');
-        var card = el('qz-stage').lastElementChild;
-        card.classList.remove('shake');
-        void card.offsetWidth;
-        card.classList.add('shake');
+        current.classList.remove('shake');
+        void current.offsetWidth;
+        current.classList.add('shake');
       }
       say(t('notUnderstood'));
       return;
