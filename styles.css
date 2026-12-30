@@ -1,0 +1,363 @@
+/* Base styles taken from abrahamgeadiaz.github.io so both sites look the same. */
+
+/* ---------- Tokens ---------- */
+
+/* Palette: Classic Crimson #d7263d, Prussian Blue #02182b, Dodger Blue #0197f6,
+   Pacific Cyan #448fa3, Sky Blue #68c5db. */
+
+:root {
+  --bg: #f3f8fb;
+  --surface: #ffffff;
+  --text: #02182b;
+  --muted: #47616f;
+  --line: #d3e2ea;
+  --accent: #0173bf; /* Dodger Blue, darkened to stay readable on a light background */
+  --focus: #0197f6;
+  --cta: #d7263d;
+  --cta-contrast: #ffffff;
+  --error: #d7263d;
+
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --wrap: 1040px;
+  --gutter: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #02182b;
+    --surface: #07243c;
+    --text: #e9f2f7;
+    --muted: #9ab4c2;
+    --line: #153650;
+    --accent: #68c5db;
+    --focus: #0197f6;
+    --cta: #d7263d;
+    --cta-contrast: #ffffff;
+    --error: #ff8a98; /* Crimson, lightened to stay readable on Prussian Blue */
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #02182b;
+  --surface: #07243c;
+  --text: #e9f2f7;
+  --muted: #9ab4c2;
+  --line: #153650;
+  --accent: #68c5db;
+  --focus: #0197f6;
+  --cta: #d7263d;
+  --cta-contrast: #ffffff;
+  --error: #ff8a98;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 20;
+  padding: 8px 14px;
+  background: var(--cta);
+  color: var(--cta-contrast);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 60px;
+}
+
+.brand {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.button:hover {
+  border-color: var(--text);
+  transform: translateY(-1px);
+}
+
+.button.primary {
+  background: var(--cta);
+  border-color: var(--cta);
+  color: var(--cta-contrast);
+}
+
+.button.primary:hover {
+  border-color: var(--cta);
+  filter: brightness(1.08);
+}
+
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 28px;
+}
+
+.site-footer a:hover {
+  color: var(--text);
+}
+
+
+
+.lang-switch {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.lang-switch button {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: 600 13px var(--mono);
+  cursor: pointer;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.q-page {
+  padding-block: 40px 72px;
+  max-width: 820px;
+}
+
+.q-page h1 {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.q-notice {
+  padding: 12px 16px;
+  border-left: 4px solid var(--cta);
+  background: var(--surface);
+  border-radius: 6px;
+  margin-bottom: 28px;
+}
+
+.q-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.q-card {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.q-card:hover {
+  border-color: var(--accent);
+}
+
+#q-run h2 {
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+
+.q-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.q-item legend {
+  font-weight: 600;
+  padding: 0 4px;
+  line-height: 1.45;
+}
+
+.q-options {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+@media (max-width: 560px) {
+  .q-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.q-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Scored answers are shaded, as the official form requires. */
+.q-opt.shaded {
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
+}
+
+.q-opt:has(input:checked) {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+}
+
+.q-legend {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.q-error {
+  color: var(--error);
+  min-height: 1.4em;
+  margin-top: 12px;
+}
+
+.q-result {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.q-result.high {
+  border-left: 6px solid var(--cta);
+}
+
+.q-result.low {
+  border-left: 6px solid var(--accent);
+}
+
+.q-result p + p {
+  margin-top: 8px;
+}
+
+.q-score {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.q-credit {
+  margin-top: 32px;
+  font-size: 13px;
+}

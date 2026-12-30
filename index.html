@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab | Abraham Gea Diaz</title>
+  <meta name="description" content="Herramientas y experimentos varios. Miscellaneous tools and experiments.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">Lab</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap q-page">
+    <h1>Lab</h1>
+    <p class="muted">Herramientas y experimentos varios. <span lang="en">Miscellaneous tools and experiments.</span></p>
+
+    <!-- To add a section: make a folder and add a card here. -->
+    <nav class="q-list" aria-label="Secciones">
+      <a class="q-card" href="cuestionarios/">
+        <strong>Cuestionarios de autodetección <span class="muted" lang="en">/ Self-screening questionnaires</span></strong>
+        <span class="muted">Contesta y ve tu puntaje. Nada se guarda ni se envía.</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>
