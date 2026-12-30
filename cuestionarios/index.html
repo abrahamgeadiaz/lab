@@ -15,7 +15,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -61,9 +61,10 @@
   </footer>
 
   <!-- To add a questionnaire: put a data file in data/ and add one line here.
+       After changing CSS or JS, raise the ?v= number so phones load the new files.
        Its weight in the combined estimate goes in data/weights.js. -->
-  <script src="data/asrs-v1.1.js"></script>
-  <script src="data/weights.js"></script>
-  <script src="app.js"></script>
+  <script src="data/asrs-v1.1.js?v=3"></script>
+  <script src="data/weights.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
