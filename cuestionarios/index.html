@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cuestionarios de autodetección</title>
-  <meta name="description" content="Cuestionarios de autodetección con su puntaje, calculado en tu navegador. Nada se guarda ni se envía.">
+  <meta name="description" content="Cuestionarios de autodetección en forma de conversación, con su puntaje calculado en tu navegador. Nada se guarda ni se envía.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2302182b'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%2368c5db'%3EAG%3C/text%3E%3C/svg%3E">
   <script>
@@ -32,23 +32,24 @@
     <h1 data-t="pageTitle"></h1>
     <p class="q-notice" data-t="notice"></p>
 
-    <nav class="q-list" id="q-list" aria-label="Cuestionarios"></nav>
+    <div class="chat-tools">
+      <button type="button" class="chip" id="chat-speak" aria-pressed="false" data-t="speak"></button>
+      <button type="button" class="chip" id="chat-undo" data-t="undo"></button>
+      <button type="button" class="chip" id="chat-restart" data-t="restart"></button>
+    </div>
 
-    <section id="q-run" hidden>
-      <h2 id="q-title"></h2>
-      <p class="muted" id="q-instructions"></p>
-      <form id="q-form" novalidate>
-        <div id="q-items"></div>
-        <p class="q-legend" data-t="legend"></p>
-        <div class="actions">
-          <button class="button primary" type="submit" data-t="score"></button>
-          <button class="button" type="reset" data-t="clear"></button>
-        </div>
-        <p class="q-error" id="q-error" role="alert"></p>
-      </form>
-      <div class="q-result" id="q-result" role="status" aria-live="polite" hidden></div>
-      <p class="q-credit muted" id="q-credit"></p>
-    </section>
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+
+    <div class="chat-replies" id="chat-replies"></div>
+    <p class="q-legend" id="chat-hint"></p>
+
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <input type="text" id="chat-text" aria-label="Respuesta / Answer">
+      <button type="button" class="button" id="chat-mic" data-t="mic"></button>
+      <button type="submit" class="button primary" data-t="send"></button>
+    </form>
+
+    <div class="q-credit muted" id="chat-credit"></div>
   </main>
 
   <footer class="site-footer">
@@ -57,8 +58,10 @@
     </div>
   </footer>
 
-  <!-- To add a questionnaire: put a data file in data/ and add one line here. -->
+  <!-- To add a questionnaire: put a data file in data/ and add one line here.
+       Its weight in the combined estimate goes in data/weights.js. -->
   <script src="data/asrs-v1.1.js"></script>
+  <script src="data/weights.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
