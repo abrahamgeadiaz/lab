@@ -11,7 +11,8 @@
       lock: 'pide cuenta',
       kinds: {
         prod: 'Producción', staging: 'Staging', repo: 'Repo', board: 'Agentes',
-        vercel: 'Vercel', site: 'Sitio', quiz: 'Cuestionarios'
+        vercel: 'Vercel', site: 'Sitio', quiz: 'Cuestionarios',
+        nostaging: 'Sin staging'
       },
       lang: 'es-MX'
     },
@@ -22,13 +23,15 @@
       lock: 'login required',
       kinds: {
         prod: 'Production', staging: 'Staging', repo: 'Repo', board: 'Agents',
-        vercel: 'Vercel', site: 'Site', quiz: 'Questionnaires'
+        vercel: 'Vercel', site: 'Site', quiz: 'Questionnaires',
+        nostaging: 'No staging'
       },
       lang: 'en-US'
     }
   };
 
   // First link of each app is its main one (filled button).
+  // An entry without url shows as plain text (e.g. no staging).
   // lock: true marks links that ask for a login (private repo, Vercel).
   var APPS = [
     {
@@ -36,6 +39,7 @@
       about: { es: 'Salud y desarrollo de los niños.', en: "Kids' health and growth." },
       links: [
         { kind: 'prod', url: 'https://todo-para-mi-frontend.onrender.com' },
+        { kind: 'nostaging' },
         { kind: 'board', url: '../agents/' },
         { kind: 'repo', url: 'https://github.com/abrahamgeadiaz/todo-para-mi', lock: true }
       ]
@@ -128,6 +132,12 @@
 
     var ul = make('ul', { class: 'ln-links' });
     app.links.forEach(function (link, i) {
+      if (!link.url) {
+        var none = make('li');
+        none.appendChild(make('span', { class: 'ln-none' }, t('kinds')[link.kind]));
+        ul.appendChild(none);
+        return;
+      }
       var external = /^https?:/.test(link.url);
       var attrs = { class: 'ln-link' + (i === 0 ? ' is-main' : ''), href: link.url };
       if (external) { attrs.target = '_blank'; attrs.rel = 'noopener'; }

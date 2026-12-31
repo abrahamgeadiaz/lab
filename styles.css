@@ -1017,3 +1017,14 @@ a {
   color: var(--accent);
   font-weight: 600;
 }
+
+.ln-none {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px dashed var(--line);
+  border-radius: var(--ag-radius-s);
+  font-size: 16px;
+  color: var(--muted);
+}
