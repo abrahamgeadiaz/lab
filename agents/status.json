@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-31T23:25:59Z",
+  "updated_at": "2026-12-31T23:35:32Z",
   "runs": [
     {
       "id": "kidezy-redesign",
       "app": "Kidezy",
       "goal": "Rediseño visual (paleta, tipografía, botones grandes)",
-      "agent": "design-builder",
-      "stage": "build",
+      "agent": "design-reviewer",
+      "stage": "review",
       "result": "running",
-      "updated_at": "2026-12-31T23:25:59Z",
-      "note": "La revisión pidió 12 arreglos; aplicándolos en la rama redesign"
+      "updated_at": "2026-12-31T23:35:32Z",
+      "note": "Arreglos aplicados; segunda revisión con capturas nuevas"
     },
     {
       "id": "byo-home-redesign",
