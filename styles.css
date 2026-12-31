@@ -694,3 +694,216 @@ a {
     justify-content: center;
   }
 }
+
+/* ---------- Agents pipeline (agents/) ---------- */
+
+:root {
+  --ag-radius-s: 8px;
+  --ag-radius-m: 12px;
+}
+
+.ag-summary {
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 16px;
+  min-height: 1.6em;
+}
+
+.ag-list {
+  display: grid;
+  gap: 16px;
+}
+
+.ag-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--ag-radius-m);
+  background: var(--surface);
+}
+
+.ag-card.is-finished {
+  opacity: 0.8;
+}
+
+.ag-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ag-app {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.ag-badge {
+  flex: none;
+  padding: 4px 12px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ag-badge.ag-waiting {
+  border-style: dashed;
+}
+
+.ag-badge.ag-pass {
+  background: var(--accent);
+  color: var(--qz-on-accent);
+}
+
+.ag-badge.ag-fail {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.ag-goal {
+  font-size: 16px;
+}
+
+.ag-note,
+.ag-meta {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.ag-meta {
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+/* Pipeline: a vertical list on phones, a row on wider screens. */
+.ag-pipe {
+  display: grid;
+  gap: 8px;
+}
+
+.ag-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  color: var(--muted);
+}
+
+.ag-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  font: 600 14px var(--mono);
+}
+
+.ag-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 16px;
+}
+
+.ag-tag {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ag-step.is-done .ag-mark {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--qz-on-accent);
+}
+
+.ag-step.is-now,
+.ag-step.is-wait {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.ag-step.is-now .ag-mark {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--qz-selected);
+  color: var(--accent);
+}
+
+.ag-step.is-wait .ag-mark {
+  border-style: dashed;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ag-step.is-now .ag-tag,
+.ag-step.is-wait .ag-tag {
+  color: var(--accent);
+}
+
+.ag-step.is-fail {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.ag-step.is-fail .ag-mark {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+@media (min-width: 640px) {
+  .ag-card {
+    padding: 24px;
+  }
+
+  .ag-pipe {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ag-step {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* Connector line between steps */
+  .ag-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 40px;
+    right: 0;
+    height: 2px;
+    background: var(--line);
+  }
+
+  .ag-step.is-done:not(:last-child)::after {
+    background: var(--accent);
+  }
+
+  .ag-label {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.ag-empty {
+  padding: 24px 16px;
+  border: 2px dashed var(--line);
+  border-radius: var(--ag-radius-m);
+  color: var(--muted);
+  text-align: center;
+}
+
+.ag-empty.is-error {
+  border-color: var(--error);
+  color: var(--error);
+}

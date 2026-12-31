@@ -1,0 +1,25 @@
+{
+  "updated_at": "2026-12-31T21:08:00Z",
+  "runs": [
+    {
+      "id": "kidezy-redesign",
+      "app": "Kidezy",
+      "goal": "Rediseño visual (paleta, tipografía, botones grandes)",
+      "agent": "design-reviewer",
+      "stage": "review",
+      "result": "waiting",
+      "updated_at": "2026-12-31T21:08:00Z",
+      "note": "Cambios en rama redesign. Faltan capturas de pantalla para revisar."
+    },
+    {
+      "id": "byo-home-redesign",
+      "app": "BYO Home",
+      "goal": "Rediseño visual en rama aparte",
+      "agent": "design-reviewer",
+      "stage": "review",
+      "result": "waiting",
+      "updated_at": "2026-12-31T21:05:00Z",
+      "note": "Preview listo. Faltan capturas de pantalla para revisar."
+    }
+  ]
+}

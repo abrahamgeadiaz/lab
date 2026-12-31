@@ -6,6 +6,8 @@ Sitio estático con herramientas y experimentos varios, separado de mi página p
 
 - `cuestionarios/`: cuestionarios de autodetección, una tarjeta por pregunta (botones, texto libre o voz), con su puntaje en grande al final (español / inglés). El estimado combinado aparece cuando hay más de un cuestionario. Todo se calcula en el navegador: las respuestas no se guardan ni se envían. Es una autodetección, no un diagnóstico.
 
+- `agents/`: tablero de mis agentes de Claude Code. Muestra en qué etapa va cada corrida (diseño, construcción, revisión, pruebas, listo) leyendo `agents/status.json`, y se actualiza solo cada minuto (español / inglés). El archivo es público: notas cortas y sin datos privados.
+
 Para agregar una sección: crea una carpeta y agrega su tarjeta en `index.html`.
 
 ## Agregar un cuestionario
@@ -15,6 +17,16 @@ Para agregar una sección: crea una carpeta y agrega su tarjeta en `index.html`.
 3. Su peso en el estimado combinado va en `cuestionarios/data/weights.js` (hoy: Parte A 40, infancia 35, Parte B 25).
 
 El estimado combinado no es una escala validada: es un promedio ponderado de cada puntaje llevado a 0-100.
+
+## Actualizar el estatus de un agente
+
+```
+python3 agents/set_status.py --id kidezy-redesign --app Kidezy --goal "Rediseño visual" \
+  --agent design-builder --stage build --result running --note "Aplicando cambios del revisor"
+git add agents/status.json && git commit -m "status: kidezy-redesign build" && git push
+```
+
+Etapas: `design`, `build`, `review`, `test`, `done`. Resultados: `running`, `waiting`, `PASS`, `FAIL`. Guarda las 20 corridas más recientes. GitHub Pages puede tardar uno o dos minutos en mostrar el cambio.
 
 ## Créditos
 
