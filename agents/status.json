@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-31T21:08:00Z",
+  "updated_at": "2026-12-31T21:42:42Z",
   "runs": [
+    {
+      "id": "byo-home-redesign",
+      "app": "BYO Home",
+      "goal": "Rediseño visual en rama aparte",
+      "agent": "design-reviewer",
+      "stage": "review",
+      "result": "PASS",
+      "updated_at": "2026-12-31T21:42:42Z",
+      "note": "Pasa en celular y compu (es/en). 3 arreglos. Espera tu sí para unirlo."
+    },
     {
       "id": "kidezy-redesign",
       "app": "Kidezy",
@@ -10,16 +20,6 @@
       "result": "waiting",
       "updated_at": "2026-12-31T21:08:00Z",
       "note": "Cambios en rama redesign. Faltan capturas de pantalla para revisar."
-    },
-    {
-      "id": "byo-home-redesign",
-      "app": "BYO Home",
-      "goal": "Rediseño visual en rama aparte",
-      "agent": "design-reviewer",
-      "stage": "review",
-      "result": "waiting",
-      "updated_at": "2026-12-31T21:05:00Z",
-      "note": "Preview listo. Faltan capturas de pantalla para revisar."
     }
   ]
 }
