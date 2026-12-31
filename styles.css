@@ -954,7 +954,7 @@ a {
   gap: 8px;
   min-height: 44px;
   padding: 8px 16px;
-  border: 2px solid var(--line);
+  border: 2px solid color-mix(in srgb, var(--muted) 70%, var(--surface));
   border-radius: var(--ag-radius-s);
   font-size: 16px;
   font-weight: 600;
