@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-31T23:18:37Z",
+  "updated_at": "2026-12-31T23:25:59Z",
   "runs": [
     {
       "id": "kidezy-redesign",
       "app": "Kidezy",
       "goal": "Rediseño visual (paleta, tipografía, botones grandes)",
-      "agent": "design-reviewer",
-      "stage": "review",
+      "agent": "design-builder",
+      "stage": "build",
       "result": "running",
-      "updated_at": "2026-12-31T23:18:37Z",
-      "note": "Revisando con capturas reales: Inicio, Medicinas y Familia"
+      "updated_at": "2026-12-31T23:25:59Z",
+      "note": "La revisión pidió 12 arreglos; aplicándolos en la rama redesign"
     },
     {
       "id": "byo-home-redesign",
