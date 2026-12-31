@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T23:35:32Z",
+  "updated_at": "2026-12-31T23:37:44Z",
   "runs": [
     {
       "id": "kidezy-redesign",
@@ -7,9 +7,9 @@
       "goal": "Rediseño visual (paleta, tipografía, botones grandes)",
       "agent": "design-reviewer",
       "stage": "review",
-      "result": "running",
-      "updated_at": "2026-12-31T23:35:32Z",
-      "note": "Arreglos aplicados; segunda revisión con capturas nuevas"
+      "result": "PASS",
+      "updated_at": "2026-12-31T23:37:44Z",
+      "note": "Inicio, Medicinas y Familia aprobadas con capturas. Sin unir ni publicar; falta qa-tester."
     },
     {
       "id": "byo-home-redesign",
