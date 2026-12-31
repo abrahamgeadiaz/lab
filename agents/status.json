@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-31T22:01:57Z",
+  "updated_at": "2026-12-31T23:18:37Z",
   "runs": [
+    {
+      "id": "kidezy-redesign",
+      "app": "Kidezy",
+      "goal": "Rediseño visual (paleta, tipografía, botones grandes)",
+      "agent": "design-reviewer",
+      "stage": "review",
+      "result": "running",
+      "updated_at": "2026-12-31T23:18:37Z",
+      "note": "Revisando con capturas reales: Inicio, Medicinas y Familia"
+    },
     {
       "id": "byo-home-redesign",
       "app": "BYO Home",
@@ -10,16 +20,6 @@
       "result": "PASS",
       "updated_at": "2026-12-31T22:01:57Z",
       "note": "Unido a la rama de staging. Producción sin cambios."
-    },
-    {
-      "id": "kidezy-redesign",
-      "app": "Kidezy",
-      "goal": "Rediseño visual (paleta, tipografía, botones grandes)",
-      "agent": "design-reviewer",
-      "stage": "review",
-      "result": "waiting",
-      "updated_at": "2026-12-31T21:08:00Z",
-      "note": "Cambios en rama redesign. Faltan capturas de pantalla para revisar."
     }
   ]
 }
