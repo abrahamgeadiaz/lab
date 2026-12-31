@@ -8,6 +8,8 @@ Sitio estático con herramientas y experimentos varios, separado de mi página p
 
 - `agents/`: tablero de mis agentes de Claude Code. Muestra en qué etapa va cada corrida (diseño, construcción, revisión, pruebas, listo) leyendo `agents/status.json`, y se actualiza solo cada minuto (español / inglés). El archivo es público: notas cortas y sin datos privados.
 
+- `links/`: los links de cada app (producción, staging, repo, agentes) en un solo lugar (español / inglés). Para agregar una app, agrega una entrada en `APPS` dentro de `links/app.js`. La página es pública: solo links que ya son públicos o que piden mi cuenta, marcados con candado.
+
 Para agregar una sección: crea una carpeta y agrega su tarjeta en `index.html`.
 
 ## Agregar un cuestionario

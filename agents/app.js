@@ -8,6 +8,7 @@
   var UI = {
     es: {
       title: 'Mis agentes',
+      links: 'Links de mis apps',
       footer: 'Se actualiza solo cada minuto. Este estatus es público: sin datos privados.',
       stages: { design: 'Diseño', build: 'Construcción', review: 'Revisión', test: 'Pruebas', done: 'Listo' },
       results: { running: 'Trabajando', waiting: 'Esperando', PASS: 'Pasó', FAIL: 'Falló' },
@@ -30,6 +31,7 @@
     },
     en: {
       title: 'My agents',
+      links: 'Links to my apps',
       footer: 'Refreshes every minute. This status is public: no private data.',
       stages: { design: 'Design', build: 'Build', review: 'Review', test: 'Testing', done: 'Done' },
       results: { running: 'Working', waiting: 'Waiting', PASS: 'Passed', FAIL: 'Failed' },

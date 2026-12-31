@@ -907,3 +907,113 @@ a {
   border-color: var(--error);
   color: var(--error);
 }
+
+/* ---------- App links (links/) ---------- */
+
+.ln-intro {
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.ln-list {
+  display: grid;
+  gap: 16px;
+}
+
+.ln-card {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--ag-radius-m);
+  background: var(--surface);
+}
+
+.ln-app {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.ln-about {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.ln-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ln-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--line);
+  border-radius: var(--ag-radius-s);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease-out;
+}
+
+.ln-link:hover {
+  border-color: var(--accent);
+}
+
+.ln-link.is-main {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--qz-on-accent);
+}
+
+.ln-link.is-main:hover {
+  border-color: var(--text);
+}
+
+.ln-lock {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.ln-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .ln-card {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ln-link {
+    transition: none;
+  }
+}
+
+.ag-applinks {
+  margin: -8px 0 24px;
+  font-size: 16px;
+}
+
+.ag-applinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+}
