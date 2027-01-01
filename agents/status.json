@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-31T23:37:44Z",
+  "updated_at": "2027-01-01T00:54:39Z",
   "runs": [
     {
       "id": "kidezy-redesign",
       "app": "Kidezy",
       "goal": "Rediseño visual (paleta, tipografía, botones grandes)",
-      "agent": "design-reviewer",
-      "stage": "review",
-      "result": "PASS",
-      "updated_at": "2026-12-31T23:37:44Z",
-      "note": "Inicio, Medicinas y Familia aprobadas con capturas. Sin unir ni publicar; falta qa-tester."
+      "agent": "qa-tester",
+      "stage": "test",
+      "result": "waiting",
+      "updated_at": "2027-01-01T00:54:39Z",
+      "note": "En staging y la app carga. Producción sin cambios. Falta correr qa-tester."
     },
     {
       "id": "byo-home-redesign",
