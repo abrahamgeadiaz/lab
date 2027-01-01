@@ -39,7 +39,7 @@
       about: { es: 'Salud y desarrollo de los niños.', en: "Kids' health and growth." },
       links: [
         { kind: 'prod', url: 'https://todo-para-mi-frontend.onrender.com' },
-        { kind: 'nostaging' },
+        { kind: 'staging', url: 'https://todo-para-mi-frontend-staging.onrender.com' },
         { kind: 'board', url: '../agents/' },
         { kind: 'repo', url: 'https://github.com/abrahamgeadiaz/todo-para-mi', lock: true }
       ]
